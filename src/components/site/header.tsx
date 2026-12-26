@@ -1,7 +1,7 @@
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
-import markAsset from "@/assets/odden-web-mark.png.asset.json";
+const markAsset = { url: "/odden-web-mark.png" };
 import { navLinks } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
