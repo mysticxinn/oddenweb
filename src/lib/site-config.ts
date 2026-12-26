@@ -6,7 +6,7 @@ export const siteConfig = {
   whatsappNumber: "",
   whatsappMessage: "Olá! Gostaria de solicitar um orçamento de site com a Odden Web.",
   /** Full Instagram profile URL (e.g. "https://instagram.com/usuario"). */
-  instagramUrl: "",
+  instagramUrl: "https://www.instagram.com/oddenweb2026/",
 };
 
 export function whatsappUrl(): string | null {
