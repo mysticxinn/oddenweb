@@ -15,7 +15,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-import markAsset from "@/assets/odden-web-mark.png.asset.json";
+const markAsset = { url: "/odden-web-mark.png" };
 import {
   Accordion,
   AccordionContent,
