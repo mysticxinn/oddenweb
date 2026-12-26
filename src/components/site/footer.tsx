@@ -1,4 +1,4 @@
-import logoAsset from "@/assets/odden-web-logo.png.asset.json";
+const logoAsset = { url: "/odden-web-logo.png" };
 import { navLinks, siteConfig, whatsappUrl } from "@/lib/site-config";
 
 import { InstagramIcon, WhatsAppIcon } from "./shared";
