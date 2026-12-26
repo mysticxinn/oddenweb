@@ -1,9 +1,9 @@
 import { ArrowUpRight } from "lucide-react";
 
-import clbrumDesk from "@/assets/clbrum-desk.webp.asset.json";
-import clbrumPhone from "@/assets/clbrum-phone.webp.asset.json";
-import restauraDesk from "@/assets/restauragurias-desk.webp.asset.json";
-import restauraPhone from "@/assets/restauragurias-phone.webp.asset.json";
+const clbrumDesk = { url: "/clbrum-desk.webp" };
+const clbrumPhone = { url: "/clbrum-phone.webp" };
+const restauraDesk = { url: "/restauragurias-desk.webp" };
+const restauraPhone = { url: "/restauragurias-phone.webp" };
 import { cn } from "@/lib/utils";
 
 import { CtaLink, Reveal, Section, SectionHeading } from "./shared";
