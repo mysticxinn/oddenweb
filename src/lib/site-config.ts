@@ -1,7 +1,8 @@
 // Contact channels shown across the site. Leave a value empty until it is known:
 // the buttons that depend on it stay visible but inactive.
 export const siteConfig = {
-  /** WhatsApp number with country and area code, digits only (e.g. "5551999999999"). */
+  /** Optional. The business has no WhatsApp today; when filled (digits only, with country and
+   * area code, e.g. "5551999999999") the WhatsApp buttons appear. */
   whatsappNumber: "",
   whatsappMessage: "Olá! Gostaria de solicitar um orçamento de site com a Odden Web.",
   /** Full Instagram profile URL (e.g. "https://instagram.com/usuario"). */

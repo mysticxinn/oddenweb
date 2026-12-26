@@ -15,9 +15,17 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { submitContact } from "@/lib/contact.functions";
 import { contactSchema, siteTypes } from "@/lib/contact.schema";
-import { whatsappUrl } from "@/lib/site-config";
+import { siteConfig, whatsappUrl } from "@/lib/site-config";
 
-import { ctaClass, CtaLink, Reveal, Section, SectionHeading, WhatsAppIcon } from "./shared";
+import {
+  ctaClass,
+  CtaLink,
+  InstagramIcon,
+  Reveal,
+  Section,
+  SectionHeading,
+  WhatsAppIcon,
+} from "./shared";
 
 const fieldClass =
   "h-12 rounded-xl border-input bg-background/60 text-base text-foreground placeholder:text-muted-foreground/70 focus-visible:ring-ring";
@@ -61,39 +69,51 @@ export function Contact() {
           <Reveal delay={120}>
             <div className="mt-10 rounded-2xl border border-border bg-card/60 p-6">
               <p className="font-display text-sm font-semibold uppercase tracking-[0.2em]">
-                Prefere o WhatsApp?
+                Prefere o Instagram?
               </p>
               <p className="mt-2 text-sm text-muted-foreground">
-                Fale diretamente com a Odden Web pelo aplicativo.
+                Fale diretamente com a Odden Web pelo nosso perfil.
               </p>
-              {whatsapp ? (
+              {siteConfig.instagramUrl ? (
                 <CtaLink
-                  href={whatsapp}
+                  href={siteConfig.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  variant="whatsapp"
+                  variant="outline"
                   className="mt-5 w-full sm:w-auto"
                 >
-                  <WhatsAppIcon className="size-5" />
-                  Chamar no WhatsApp
+                  <InstagramIcon className="size-5" />
+                  Chamar no Instagram
                 </CtaLink>
               ) : (
                 <>
                   <span
                     aria-disabled="true"
                     className={ctaClass(
-                      "whatsapp",
-                      "mt-5 w-full cursor-not-allowed opacity-50 hover:translate-y-0 hover:shadow-none sm:w-auto",
+                      "outline",
+                      "mt-5 w-full cursor-not-allowed opacity-50 hover:translate-y-0 hover:border-border hover:bg-transparent sm:w-auto",
                     )}
                   >
-                    <WhatsAppIcon className="size-5" />
-                    Chamar no WhatsApp
+                    <InstagramIcon className="size-5" />
+                    Chamar no Instagram
                   </span>
                   <p className="mt-3 text-xs text-muted-foreground">
-                    Atendimento por WhatsApp disponível em breve.
+                    Atendimento pelo Instagram disponível em breve.
                   </p>
                 </>
               )}
+              {whatsapp ? (
+                <CtaLink
+                  href={whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  variant="whatsapp"
+                  className="mt-3 w-full sm:ml-3 sm:w-auto"
+                >
+                  <WhatsAppIcon className="size-5" />
+                  Chamar no WhatsApp
+                </CtaLink>
+              ) : null}
             </div>
           </Reveal>
         </div>
