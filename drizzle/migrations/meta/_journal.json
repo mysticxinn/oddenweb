@@ -8,6 +8,13 @@
       "when": 1798308656908,
       "tag": "0000_create_contact_submissions",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798309370088,
+      "tag": "0001_add_contact_details_to_contact_submissions",
+      "breakpoints": true
     }
   ]
 }

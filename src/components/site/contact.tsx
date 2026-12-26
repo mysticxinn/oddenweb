@@ -5,6 +5,7 @@ import { useState, type FormEvent } from "react";
 
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import {
   Select,
   SelectContent,
@@ -36,6 +37,9 @@ export function Contact() {
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
   const [siteType, setSiteType] = useState("");
+  const [phone, setPhone] = useState("");
+  const [preference, setPreference] = useState("whatsapp");
+  const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [trap, setTrap] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -49,7 +53,16 @@ export function Contact() {
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError(null);
-    const parsed = contactSchema.safeParse({ name, company, siteType, message, trap });
+    const parsed = contactSchema.safeParse({
+      name,
+      company,
+      whatsapp: phone,
+      contactPreference: preference,
+      email: preference === "email" ? email : "",
+      siteType,
+      message,
+      trap,
+    });
     if (!parsed.success) {
       setError(parsed.error.issues[0]?.message ?? "Revise os campos do formulário.");
       return;
@@ -171,6 +184,68 @@ export function Contact() {
                     />
                   </div>
                 </div>
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <div className="grid content-start gap-2">
+                    <Label htmlFor="contato-whatsapp">WhatsApp com DDD</Label>
+                    <Input
+                      id="contato-whatsapp"
+                      name="whatsapp"
+                      type="tel"
+                      inputMode="tel"
+                      autoComplete="tel-national"
+                      required
+                      maxLength={30}
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder="(51) 99999-9999"
+                      className={fieldClass}
+                    />
+                  </div>
+                  <div className="grid content-start gap-2">
+                    <Label id="contato-preferencia">Como prefere ser contatado?</Label>
+                    <RadioGroup
+                      aria-labelledby="contato-preferencia"
+                      value={preference}
+                      onValueChange={setPreference}
+                      className="grid grid-cols-2 gap-3"
+                    >
+                      {(
+                        [
+                          ["whatsapp", "WhatsApp"],
+                          ["email", "E-mail"],
+                        ] as const
+                      ).map(([value, label]) => (
+                        <label
+                          key={value}
+                          className="flex h-12 cursor-pointer items-center gap-2.5 rounded-xl border border-input bg-background/60 px-4 text-sm transition-colors duration-300 hover:border-foreground/40 has-data-[state=checked]:border-primary-glow has-data-[state=checked]:bg-primary/30"
+                        >
+                          <RadioGroupItem
+                            value={value}
+                            className="shrink-0 border-foreground/50 shadow-none [&_svg]:size-2.5 [&_svg]:fill-primary-glow [&_svg]:text-primary-glow"
+                          />
+                          {label}
+                        </label>
+                      ))}
+                    </RadioGroup>
+                  </div>
+                </div>
+                {preference === "email" ? (
+                  <div className="grid gap-2">
+                    <Label htmlFor="contato-email">E-mail</Label>
+                    <Input
+                      id="contato-email"
+                      name="email"
+                      type="email"
+                      autoComplete="email"
+                      required
+                      maxLength={255}
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="voce@empresa.com.br"
+                      className={fieldClass}
+                    />
+                  </div>
+                ) : null}
                 <div className="grid gap-2">
                   <Label htmlFor="contato-tipo">Tipo de site</Label>
                   <Select value={siteType} onValueChange={setSiteType}>
@@ -195,7 +270,7 @@ export function Contact() {
                     maxLength={2000}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Conte sobre o seu negócio, o que você precisa e como podemos falar com você (telefone ou e-mail)."
+                    placeholder="Conte sobre o seu negócio e o que você precisa."
                     className={`${fieldClass} h-auto min-h-32 py-3`}
                   />
                 </div>
