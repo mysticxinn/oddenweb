@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Odden Web site
+- Single landing page: sections live in `src/components/site/` and are composed in `src/routes/index.tsx`; in-page navigation uses hash anchors. Why: the brief is a one-page institutional site.
+- Contact channels (WhatsApp number, Instagram URL) and nav links come from `src/lib/site-config.ts`; never hard-code them in components. Why: they are filled in later by the owner.
+- The contact form submits through `submitContact` (`src/lib/contact.functions.ts`), which stores the row in `contact_submissions` with the service-role client and then calls `notifyOwner`. Why: visitors must never read submissions, and every lead must be stored before any email.

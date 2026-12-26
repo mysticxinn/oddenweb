@@ -1,0 +1,20 @@
+import { z } from "zod";
+
+export const siteTypes = [
+  "Site institucional",
+  "Landing page",
+  "Site comercial",
+  "Loja virtual",
+  "Ainda não sei",
+] as const;
+
+export const contactSchema = z.object({
+  name: z.string().trim().min(2, "Informe seu nome.").max(120),
+  company: z.string().trim().max(160),
+  siteType: z.string().trim().min(1, "Escolha o tipo de site.").max(60),
+  message: z.string().trim().min(5, "Conte um pouco sobre o projeto.").max(2000),
+  /** Hidden field a person leaves empty. */
+  trap: z.string().max(200).default(""),
+});
+
+export type ContactInput = z.infer<typeof contactSchema>;
