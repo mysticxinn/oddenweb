@@ -22,6 +22,7 @@ import {
   ctaClass,
   CtaLink,
   InstagramIcon,
+  QuoteLink,
   Reveal,
   Section,
   SectionHeading,
@@ -77,27 +78,21 @@ export function Contact() {
           <SectionHeading
             eyebrow="Contato"
             title="Vamos conversar sobre o seu site?"
-            description="Preencha o formulário com algumas informações sobre o seu projeto e entraremos em contato com uma proposta."
+            description="Fale com a gente pelo Instagram ou, se preferir, preencha o formulário com algumas informações sobre o seu projeto."
           />
           <Reveal delay={120}>
             <div className="mt-10 rounded-2xl border border-border bg-card/60 p-6">
               <p className="font-display text-sm font-semibold uppercase tracking-[0.2em]">
-                Prefere o Instagram?
+                Vamos tirar seu projeto do papel?
               </p>
               <p className="mt-2 text-sm text-muted-foreground">
-                Fale diretamente com a Odden Web pelo nosso perfil.
+                Chame a Odden Web no Instagram e peça seu orçamento em uma conversa direta.
               </p>
-              {siteConfig.instagramUrl ? (
-                <CtaLink
-                  href={siteConfig.instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  variant="outline"
-                  className="mt-5 w-full sm:w-auto"
-                >
+              {siteConfig.instagramDmUrl ? (
+                <QuoteLink className="mt-5 w-full sm:w-auto">
                   <InstagramIcon className="size-5" />
                   Chamar no Instagram
-                </CtaLink>
+                </QuoteLink>
               ) : (
                 <>
                   <span

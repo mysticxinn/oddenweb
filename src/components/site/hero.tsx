@@ -2,7 +2,7 @@ import { ArrowDown, ArrowRight } from "lucide-react";
 
 const markAsset = { url: "/odden-web-mark.png" };
 
-import { CtaLink, Reveal } from "./shared";
+import { CtaLink, QuoteLink, Reveal } from "./shared";
 
 export function Hero() {
   return (
@@ -38,10 +38,10 @@ export function Hero() {
           </Reveal>
           <Reveal delay={300}>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
-              <CtaLink href="#contato">
+              <QuoteLink>
                 Solicitar orçamento
                 <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
-              </CtaLink>
+              </QuoteLink>
               <CtaLink href="#portfolio" variant="outline">
                 Ver projetos
                 <ArrowDown className="size-4 transition-transform duration-300 group-hover:translate-y-0.5" />

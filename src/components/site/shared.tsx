@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 
+import { toast } from "sonner";
+
+import { quoteMessage, siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
 export function Reveal({
@@ -62,6 +65,42 @@ export function CtaLink({
   ...props
 }: ComponentProps<"a"> & { variant?: keyof typeof ctaVariants }) {
   return <a className={ctaClass(variant, className)} {...props} />;
+}
+
+/**
+ * Quote button: opens the Instagram conversation with Odden Web and copies a ready-made
+ * message, since Instagram links cannot arrive with the text already typed.
+ */
+export function QuoteLink({
+  project,
+  variant = "solid",
+  className,
+  onClick,
+  ...props
+}: Omit<ComponentProps<"a">, "href" | "target" | "rel"> & {
+  project?: string;
+  variant?: keyof typeof ctaVariants;
+}) {
+  return (
+    <a
+      href={siteConfig.instagramDmUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={ctaClass(variant, className)}
+      onClick={(event) => {
+        onClick?.(event);
+        navigator.clipboard
+          ?.writeText(quoteMessage(project))
+          .then(() =>
+            toast("Mensagem copiada", {
+              description: "É só colar na conversa do Instagram e enviar.",
+            }),
+          )
+          .catch(() => undefined);
+      }}
+      {...props}
+    />
+  );
 }
 
 export function SectionHeading({

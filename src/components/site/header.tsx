@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
@@ -5,7 +6,7 @@ const markAsset = { url: "/odden-web-mark.png" };
 import { navLinks } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
-import { CtaLink } from "./shared";
+import { QuoteLink } from "./shared";
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
@@ -28,8 +29,9 @@ export function SiteHeader() {
       )}
     >
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-5 sm:h-20 sm:px-8">
-        <a
-          href="#inicio"
+        <Link
+          to="/"
+          hash="inicio"
           onClick={() => setOpen(false)}
           className="flex min-w-0 items-center gap-3"
           aria-label="Odden Web — início"
@@ -47,24 +49,23 @@ export function SiteHeader() {
               WEB
             </span>
           </span>
-        </a>
+        </Link>
 
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Navegação principal">
           {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
+            <Link
+              key={link.hash}
+              to="/"
+              hash={link.hash}
               className="relative text-sm text-muted-foreground transition-colors duration-300 after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-0 after:bg-foreground after:transition-all after:duration-300 hover:text-foreground hover:after:w-full"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
-          <CtaLink href="#contato" className="hidden px-5 py-2.5 sm:inline-flex">
-            Solicitar orçamento
-          </CtaLink>
+          <QuoteLink className="hidden px-5 py-2.5 sm:inline-flex">Solicitar orçamento</QuoteLink>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
@@ -92,18 +93,19 @@ export function SiteHeader() {
             {...(open ? {} : { inert: true })}
           >
             {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
+              <Link
+                key={link.hash}
+                to="/"
+                hash={link.hash}
                 onClick={() => setOpen(false)}
                 className="border-b border-border py-3.5 font-display text-sm font-medium uppercase tracking-[0.18em] text-muted-foreground transition-colors hover:text-foreground"
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
-            <CtaLink href="#contato" onClick={() => setOpen(false)} className="mt-5 w-full">
+            <QuoteLink onClick={() => setOpen(false)} className="mt-5 w-full">
               Solicitar orçamento
-            </CtaLink>
+            </QuoteLink>
           </nav>
         </div>
       </div>

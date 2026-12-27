@@ -23,7 +23,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 
-import { CtaLink, Reveal, Section, SectionHeading } from "./shared";
+import { InstagramIcon, QuoteLink, Reveal, Section, SectionHeading } from "./shared";
 
 type Item = { icon: LucideIcon; title: string; text: string };
 
@@ -254,16 +254,20 @@ export function CallToAction() {
             loading="lazy"
             className="pointer-events-none absolute -right-10 -bottom-16 -z-10 h-80 w-auto opacity-10 sm:h-[26rem]"
           />
-          <h2 className="mx-auto max-w-3xl font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-balance sm:text-5xl">
+          <p className="font-display text-xs font-semibold uppercase tracking-[0.28em] text-primary-glow">
+            Vamos tirar seu projeto do papel?
+          </p>
+          <h2 className="mx-auto mt-5 max-w-3xl font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-balance sm:text-5xl">
             SEU PRÓXIMO CLIENTE PODE ESTAR A UM CLIQUE DE DISTÂNCIA.
           </h2>
           <p className="mx-auto mt-6 max-w-xl text-muted-foreground sm:text-lg">
-            Conte para a gente sobre o seu negócio e receba uma proposta feita para o seu projeto.
+            Chame a Odden Web no Instagram, conte sobre o seu negócio e receba uma proposta feita para o seu projeto.
           </p>
-          <CtaLink href="#contato" className="mt-10">
+          <QuoteLink className="mt-10">
+            <InstagramIcon className="size-4" />
             Solicitar meu orçamento
             <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
-          </CtaLink>
+          </QuoteLink>
         </div>
       </Reveal>
     </section>

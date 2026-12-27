@@ -40,9 +40,9 @@ function Index() {
       <SiteHeader />
       <main>
         <Hero />
+        <Portfolio />
         <About />
         <Services />
-        <Portfolio />
         <Differentials />
         <Process />
         <CallToAction />

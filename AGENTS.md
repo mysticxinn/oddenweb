@@ -30,6 +30,8 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Odden Web site
-- Single landing page: sections live in `src/components/site/` and are composed in `src/routes/index.tsx`; in-page navigation uses hash anchors. Why: the brief is a one-page institutional site.
+- Home is one page of sections (`src/components/site/`, composed in `src/routes/index.tsx`) reached by `<Link to="/" hash>`; each portfolio project has its own page at `src/routes/projetos.$slug.tsx`. Why: sections share one landing page, projects need shareable detail pages.
+- Portfolio content lives only in `src/lib/projects.ts`, with screenshots under `public/projetos/<slug>/` named `desktop-N.webp` / `mobile-N.webp`. Why: the owner adds projects and photos by dropping files and editing one list.
+- Every quote button is `QuoteLink` (`src/components/site/shared.tsx`), which opens `siteConfig.instagramDmUrl` and copies a ready message. Why: quotes are handled in Instagram DMs, which cannot be pre-filled.
 - Contact channels (WhatsApp number, Instagram URL) and nav links come from `src/lib/site-config.ts`; never hard-code them in components. Why: they are filled in later by the owner.
 - The contact form submits through `submitContact` (`src/lib/contact.functions.ts`), which stores the row in `contact_submissions` with the service-role client and then calls `notifyOwner`. Why: visitors must never read submissions, and every lead must be stored before any email.

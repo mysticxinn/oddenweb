@@ -1,4 +1,6 @@
 const logoAsset = { url: "/odden-web-logo.png" };
+import { Link } from "@tanstack/react-router";
+
 import { navLinks, siteConfig, whatsappUrl } from "@/lib/site-config";
 
 import { InstagramIcon, WhatsAppIcon } from "./shared";
@@ -9,7 +11,7 @@ export function SiteFooter() {
     <footer className="border-t border-border bg-surface px-5 pt-16 pb-10 sm:px-8">
       <div className="mx-auto w-full max-w-6xl">
         <div className="flex flex-col gap-12 md:flex-row md:items-start md:justify-between">
-          <a href="#inicio" aria-label="Odden Web — voltar ao início" className="shrink-0">
+          <Link to="/" hash="inicio" aria-label="Odden Web — voltar ao início" className="shrink-0">
             <img
               src={logoAsset.url}
               alt="Odden Web"
@@ -18,17 +20,18 @@ export function SiteFooter() {
               loading="lazy"
               className="h-28 w-auto"
             />
-          </a>
+          </Link>
           <nav aria-label="Navegação do rodapé">
             <ul className="grid grid-cols-2 gap-x-12 gap-y-3 sm:grid-cols-4 md:grid-cols-2 lg:grid-cols-4">
               {navLinks.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
+                <li key={link.hash}>
+                  <Link
+                    to="/"
+                    hash={link.hash}
                     className="text-sm text-muted-foreground transition-colors hover:text-foreground"
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
