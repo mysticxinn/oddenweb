@@ -121,6 +121,111 @@ export const projects: Project[] = [
       "Dúvidas frequentes",
     ]),
   },
+  {
+    slug: "barbearia-do-centro",
+    name: "Barbearia do Centro",
+    segment: "Barbearia",
+    type: "Site institucional",
+    summary:
+      "Site para barbearia no Centro de Canoas, RS, com serviços, galeria de cortes e agendamento pelo WhatsApp.",
+    description:
+      "A Barbearia do Centro atende no Centro de Canoas, Rio Grande do Sul, com corte de cabelo e barba. O site apresenta os serviços, mostra a galeria de cortes e deixa o agendamento a poucos toques, com a mensagem já pronta para o WhatsApp.",
+    objective:
+      "Apresentar a barbearia e levar o visitante a agendar um horário pelo WhatsApp já com o serviço escolhido.",
+    features: [
+      "Agendamento pelo WhatsApp com mensagem pronta para o serviço escolhido",
+      "Lista de serviços com botão de agendar em cada um",
+      "Galeria de cortes com ampliação das fotos",
+      "Localização com mapa e horários de funcionamento",
+      "Seção de dúvidas frequentes",
+      "Layout responsivo para celulares, tablets e computadores",
+    ],
+    url: "https://barbearia-do-centro.mysticfelipe25092010.workers.dev",
+    desktop: shots("barbearia-do-centro", "desktop", [
+      "Página inicial",
+      "Serviços",
+      "Galeria de cortes",
+      "Sobre a barbearia",
+      "Agendamento",
+    ]),
+    mobile: shots("barbearia-do-centro", "mobile", [
+      "Página inicial",
+      "Serviços",
+      "Galeria de cortes",
+      "Sobre a barbearia",
+      "Agendamento",
+    ]),
+  },
+  {
+    slug: "mr-rocha-barber",
+    name: "Mr. Rocha Barbearia",
+    segment: "Barbearia",
+    type: "Site institucional",
+    summary:
+      "Site para barbearia em Canoas, RS, com apresentação dos serviços, galeria e agendamento pelo WhatsApp.",
+    description:
+      "A Mr. Rocha Barbearia fica em Canoas, Rio Grande do Sul. O site tem um visual escuro com detalhes dourados, apresenta os serviços de corte e barba de forma interativa e mantém o agendamento sempre à mão.",
+    objective:
+      "Transmitir a identidade da barbearia e facilitar o agendamento de horário pelo WhatsApp.",
+    features: [
+      "Botões de agendamento pelo WhatsApp em toda a página",
+      "Escolha interativa entre os serviços de corte e barba",
+      "Galeria com fotos do ambiente e dos trabalhos",
+      "Seção de avaliações de clientes",
+      "Endereço, horários, WhatsApp e Instagram reunidos no contato",
+      "Layout responsivo para celulares, tablets e computadores",
+    ],
+    url: "https://mrrochabarber.vitorfellipebrum.workers.dev",
+    desktop: shots("mr-rocha-barber", "desktop", [
+      "Página inicial",
+      "Serviços",
+      "Experiência",
+      "Galeria",
+      "Contato",
+    ]),
+    mobile: shots("mr-rocha-barber", "mobile", [
+      "Página inicial",
+      "Serviços",
+      "Experiência",
+      "Galeria",
+      "Contato",
+    ]),
+  },
+  {
+    slug: "zeus-pet-spa",
+    name: "Zeus Pet Spa",
+    segment: "Banho e tosa",
+    type: "Site comercial",
+    summary:
+      "Site para banho e tosa em Canoas, RS, com serviços, vitrine de produtos e agendamento pelo WhatsApp.",
+    description:
+      "A Zeus Pet Spa oferece banho e tosa para cães e gatos em Canoas, Rio Grande do Sul. O site tem um visual claro e acolhedor, apresenta os serviços e os produtos da loja e leva o tutor direto para o WhatsApp.",
+    objective:
+      "Apresentar os serviços e produtos e facilitar o agendamento e a consulta de disponibilidade pelo WhatsApp.",
+    features: [
+      "Agendamento de horário pelo WhatsApp",
+      "Apresentação dos serviços de banho, tosa, cuidados e higiene",
+      "Vitrine de produtos por categoria, com consulta de disponibilidade pelo WhatsApp",
+      "Galeria de fotos",
+      "Contato com mapa, telefone e Instagram",
+      "Layout responsivo para celulares, tablets e computadores",
+    ],
+    url: "https://zeuspetspa.mysticfelipe25092010.workers.dev",
+    desktop: shots("zeus-pet-spa", "desktop", [
+      "Página inicial",
+      "Serviços",
+      "Produtos",
+      "Sobre",
+      "Contato",
+    ]),
+    mobile: shots("zeus-pet-spa", "mobile", [
+      "Página inicial",
+      "Serviços",
+      "Produtos",
+      "Sobre",
+      "Contato",
+    ]),
+  },
 ];
 
 export function getProject(slug: string): Project | undefined {
