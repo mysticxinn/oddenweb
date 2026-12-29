@@ -8,10 +8,15 @@ import { InstagramIcon, WhatsAppIcon } from "./shared";
 export function SiteFooter() {
   const whatsapp = whatsappUrl();
   return (
-    <footer className="border-t border-border bg-surface px-5 pt-16 pb-10 sm:px-8">
+    <footer className="border-t border-border bg-surface px-5 pt-16 pb-28 sm:px-8">
       <div className="mx-auto w-full max-w-6xl">
         <div className="flex flex-col gap-12 md:flex-row md:items-start md:justify-between">
-          <Link to="/" hash="inicio" aria-label="Odden Web — voltar ao início" className="shrink-0">
+          <Link
+            to="/"
+            hash="inicio"
+            aria-label="Odden Web — voltar ao início"
+            className="shrink-0 self-center md:self-start"
+          >
             <img
               src={logoAsset.url}
               alt="Odden Web"
