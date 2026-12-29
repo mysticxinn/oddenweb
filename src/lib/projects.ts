@@ -70,7 +70,7 @@ export const projects: Project[] = [
       "Botões de WhatsApp e link para o Instagram",
       "Layout responsivo para celulares, tablets e computadores",
     ],
-    url: "https://restauragurias.lovable.app/",
+    url: "https://restauragurias.vercel.app/",
     desktop: shots("restaura-gurias", "desktop", [
       "Página inicial",
       "Sobre o studio",
