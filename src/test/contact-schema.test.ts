@@ -1,12 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { contactSchema } from "@/lib/contact.schema";
+import { contactSchema, contactWhatsappMessage } from "@/lib/contact.schema";
+import { whatsappUrl } from "@/lib/site-config";
 
 const valid = {
   name: "Maria Silva",
   company: "",
-  whatsapp: "(51) 99999-9999",
-  contactPreference: "whatsapp",
   siteType: "Landing page",
   message: "Preciso de um site para minha loja.",
 };
@@ -22,19 +21,18 @@ describe("contact form rules", () => {
     expect(contactSchema.safeParse({ ...valid, message: "" }).success).toBe(false);
   });
 
-  it("requires a WhatsApp number with area code", () => {
-    expect(contactSchema.safeParse({ ...valid, whatsapp: "" }).success).toBe(false);
-    expect(contactSchema.safeParse({ ...valid, whatsapp: "99999-9999" }).success).toBe(false);
-    expect(contactSchema.safeParse({ ...valid, whatsapp: "+55 51 99999-9999" }).success).toBe(true);
+  it("sends every filled field to the owner's WhatsApp", () => {
+    const data = contactSchema.parse({ ...valid, company: "Loja & Cia" });
+    const url = new URL(whatsappUrl(contactWhatsappMessage(data)) ?? "");
+    const text = url.searchParams.get("text");
+
+    expect(url.origin + url.pathname).toBe("https://wa.me/5551995254411");
+    for (const value of [data.name, data.company, data.siteType, data.message]) {
+      expect(text).toContain(value);
+    }
   });
 
-  it("offers only WhatsApp or e-mail as the preferred contact", () => {
-    expect(contactSchema.safeParse({ ...valid, contactPreference: "telefone" }).success).toBe(false);
-  });
-
-  it("requires an e-mail address when e-mail is the preferred contact", () => {
-    const byEmail = { ...valid, contactPreference: "email" };
-    expect(contactSchema.safeParse(byEmail).success).toBe(false);
-    expect(contactSchema.safeParse({ ...byEmail, email: "maria@loja.com.br" }).success).toBe(true);
+  it("leaves the company line out when it is empty", () => {
+    expect(contactWhatsappMessage(contactSchema.parse(valid))).not.toContain("Empresa:");
   });
 });

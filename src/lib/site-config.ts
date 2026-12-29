@@ -1,9 +1,8 @@
 // Contact channels shown across the site. Leave a value empty until it is known:
 // the buttons that depend on it stay visible but inactive.
 export const siteConfig = {
-  /** Optional. The business has no WhatsApp today; when filled (digits only, with country and
-   * area code, e.g. "5551999999999") the WhatsApp buttons appear. */
-  whatsappNumber: "",
+  /** Digits only, with country and area code. When empty, the WhatsApp buttons disappear. */
+  whatsappNumber: "5551995254411",
   whatsappMessage: "Olá! Gostaria de solicitar um orçamento de site com a Odden Web.",
   /** Full Instagram profile URL (e.g. "https://instagram.com/usuario"). */
   instagramUrl: "https://www.instagram.com/oddenweb/",
@@ -11,10 +10,10 @@ export const siteConfig = {
   instagramDmUrl: "https://ig.me/m/oddenweb",
 };
 
-export function whatsappUrl(): string | null {
+export function whatsappUrl(message = siteConfig.whatsappMessage): string | null {
   const digits = siteConfig.whatsappNumber.replace(/\D/g, "");
   if (!digits) return null;
-  return `https://wa.me/${digits}?text=${encodeURIComponent(siteConfig.whatsappMessage)}`;
+  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }
 
 /** Instagram cannot pre-fill a conversation, so quote buttons copy this text for the visitor to paste. */

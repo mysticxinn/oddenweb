@@ -1,27 +1,17 @@
 import { notifyOwner } from "@lovable.dev/email-js";
 import { createServerFn } from "@tanstack/react-start";
 
-import { contactSchema, whatsappDigits } from "./contact.schema";
+import { contactSchema } from "./contact.schema";
 
 export const submitContact = createServerFn({ method: "POST" })
   .inputValidator((d) => contactSchema.parse(d))
   .handler(async ({ data }) => {
-    const { name, company, siteType, message, trap, email, contactPreference } = data;
-    const whatsapp = whatsappDigits(data.whatsapp);
+    const { name, company, siteType, message, trap } = data;
     const id = crypto.randomUUID();
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { error } = await supabaseAdmin
       .from("contact_submissions")
-      .insert({
-        id,
-        name,
-        company,
-        site_type: siteType,
-        message,
-        whatsapp,
-        email,
-        contact_preference: contactPreference,
-      });
+      .insert({ id, name, company, site_type: siteType, message });
     if (error) {
       console.error("contact submission insert failed", error.message);
       throw new Error("Não foi possível registrar a mensagem.");
@@ -34,14 +24,12 @@ export const submitContact = createServerFn({ method: "POST" })
         text: [
           `Nome: ${name}`,
           `Empresa: ${company || "—"}`,
-          `WhatsApp: ${whatsapp} (https://wa.me/55${whatsapp})`,
-          `E-mail: ${email || "—"}`,
-          `Prefere contato por: ${contactPreference === "email" ? "E-mail" : "WhatsApp"}`,
           `Tipo de site: ${siteType}`,
           "",
           message,
+          "",
+          "A pessoa foi direcionada para continuar a conversa no seu WhatsApp.",
         ].join("\n"),
-        ...(email ? { replyTo: email } : {}),
       },
       { apiKey: process.env["LOVABLE_API_KEY"], idempotencyKey: `contact-${id}` },
     );
