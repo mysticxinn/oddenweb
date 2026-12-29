@@ -52,41 +52,6 @@ function shots(slug: string, device: "desktop" | "mobile", captions: string[]): 
 
 export const projects: Project[] = [
   {
-    slug: "clbrum",
-    name: "CLBRUM Climatização",
-    segment: "Climatização",
-    type: "Site comercial",
-    summary:
-      "Site para empresa de instalação, manutenção e higienização de ar-condicionado, com foco em pedidos de orçamento pelo WhatsApp.",
-    description:
-      "A CLBRUM atende casas e empresas com instalação, manutenção e higienização de ar-condicionado. O site apresenta cada serviço de forma direta, mostra fotos reais dos trabalhos e mantém o contato sempre a um toque de distância.",
-    objective:
-      "Apresentar os serviços com clareza e levar o visitante a pedir um orçamento pelo WhatsApp em qualquer ponto da página.",
-    features: [
-      "Botões de orçamento pelo WhatsApp em todas as seções",
-      "Apresentação detalhada dos serviços de instalação, manutenção e higienização",
-      "Blocos separados para atendimento residencial e comercial",
-      "Galeria de trabalhos realizados com fotos reais",
-      "Botão flutuante de WhatsApp e link para o Instagram",
-      "Layout responsivo para celulares, tablets e computadores",
-    ],
-    url: "https://clbrum.lovable.app/",
-    desktop: shots("clbrum", "desktop", [
-      "Página inicial",
-      "Serviços",
-      "Atendimento residencial e comercial",
-      "Trabalhos realizados",
-      "Contato",
-    ]),
-    mobile: shots("clbrum", "mobile", [
-      "Página inicial",
-      "Serviços",
-      "Atendimento",
-      "Trabalhos realizados",
-      "Contato",
-    ]),
-  },
-  {
     slug: "restaura-gurias",
     name: "Restaura Gurias",
     segment: "Studio de beleza",
