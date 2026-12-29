@@ -191,6 +191,41 @@ export const projects: Project[] = [
       "Contato",
     ]),
   },
+  {
+    slug: "mundo-da-grama",
+    name: "Mundo da Grama",
+    segment: "Grama sintética",
+    type: "Site comercial",
+    summary:
+      "Site para empresa de venda e instalação de grama sintética no RS, com galeria de projetos e pedido de orçamento pelo WhatsApp.",
+    description:
+      "A Mundo da Grama vende e instala grama sintética para casas e empresas no Rio Grande do Sul e em outras regiões. O site valoriza as fotos dos ambientes, apresenta as soluções residenciais e comerciais e explica cada etapa, do primeiro contato à instalação.",
+    objective:
+      "Apresentar as soluções e os projetos da empresa e levar o visitante a pedir um orçamento pelo WhatsApp.",
+    features: [
+      "Formulário de orçamento que monta a mensagem para o WhatsApp",
+      "Soluções separadas para ambientes residenciais e comerciais",
+      "Galeria de projetos com filtro por piscinas, jardins e espaço kids",
+      "Explicação do atendimento em três etapas",
+      "Botão flutuante de orçamento pelo WhatsApp",
+      "Layout responsivo para celulares, tablets e computadores",
+    ],
+    url: "https://mundodagrama.vercel.app/",
+    desktop: shots("mundo-da-grama", "desktop", [
+      "Página inicial",
+      "Soluções",
+      "Projetos",
+      "Diferenciais",
+      "Orçamento",
+    ]),
+    mobile: shots("mundo-da-grama", "mobile", [
+      "Página inicial",
+      "Soluções",
+      "Projetos",
+      "Diferenciais",
+      "Orçamento",
+    ]),
+  },
 ];
 
 export function getProject(slug: string): Project | undefined {
