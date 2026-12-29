@@ -226,6 +226,42 @@ export const projects: Project[] = [
       "Orçamento",
     ]),
   },
+  {
+    slug: "volu-audio",
+    name: "Volu Áudio",
+    segment: "Loja de áudio",
+    type: "Loja virtual",
+    summary:
+      "Loja virtual demonstrativa de fones, caixas de som e hi-fi, com catálogo, carrinho, cálculo de frete e painel do lojista.",
+    description:
+      "A Volu Áudio é uma loja fictícia, criada como projeto demonstrativo de e-commerce. O site tem visual escuro com detalhes em azul elétrico e reproduz a compra do começo ao fim, da escolha do produto ao acompanhamento do pedido. Os produtos e pedidos são exemplos, e nenhuma compra é cobrada.",
+    objective:
+      "Demonstrar como uma loja virtual completa pode funcionar, tanto para quem compra quanto para quem administra os pedidos.",
+    features: [
+      "Catálogo com busca, categorias e filtros",
+      "Página de produto com escolha de cor",
+      "Carrinho com cupom de desconto e simulação de frete pelo CEP",
+      "Fechamento de pedido demonstrativo com Pix, cartão ou boleto",
+      "Acompanhamento de cada etapa do pedido",
+      "Painel do lojista com pedidos e estoque",
+      "Layout responsivo para celulares, tablets e computadores",
+    ],
+    url: "https://volu-nu.vercel.app/",
+    desktop: shots("volu-audio", "desktop", [
+      "Página inicial",
+      "Catálogo de produtos",
+      "Página do produto",
+      "Carrinho",
+      "Painel do lojista",
+    ]),
+    mobile: shots("volu-audio", "mobile", [
+      "Página inicial",
+      "Catálogo de produtos",
+      "Página do produto",
+      "Carrinho",
+      "Painel do lojista",
+    ]),
+  },
 ];
 
 export function getProject(slug: string): Project | undefined {

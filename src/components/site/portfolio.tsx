@@ -148,11 +148,8 @@ export function Portfolio() {
             >
               <ChevronLeft className="size-5" />
             </button>
-            <p
-              className="min-w-16 text-center font-display text-sm font-semibold tabular-nums"
-              aria-live="polite"
-            >
-              {selected + 1} <span className="text-muted-foreground">/ {projects.length}</span>
+            <p className="sr-only" aria-live="polite">
+              {projects[selected]?.name}
             </p>
             <button
               type="button"
