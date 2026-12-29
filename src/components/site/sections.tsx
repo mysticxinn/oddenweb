@@ -1,5 +1,7 @@
+import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
+  ArrowUpRight,
   Building2,
   ClipboardList,
   Code2,
@@ -101,28 +103,107 @@ export function About() {
   );
 }
 
-const services: Item[] = [
+type Service = Item & {
+  desktop: string;
+  mobile: string;
+  /** Projeto real do portfólio usado como exemplo. Sem ele, o mockup é um exemplo ilustrativo. */
+  project?: { slug: string; name: string };
+};
+
+const services: Service[] = [
   {
     icon: Building2,
     title: "Sites institucionais",
     text: "Apresentam sua empresa com clareza e credibilidade, reunindo história, serviços e formas de contato em um só lugar.",
+    desktop: "/projetos/restaura-gurias/desktop-1.webp",
+    mobile: "/projetos/restaura-gurias/mobile-1.webp",
+    project: { slug: "restaura-gurias", name: "Restaura Gurias" },
   },
   {
     icon: MousePointerClick,
     title: "Landing pages",
     text: "Páginas objetivas, focadas em uma única oferta ou campanha, para transformar visitas em pedidos de contato.",
+    desktop: "/servicos/landing-page-desktop.webp",
+    mobile: "/servicos/landing-page-mobile.webp",
   },
   {
     icon: Store,
     title: "Sites comerciais",
     text: "Destacam seus produtos e serviços e facilitam o caminho do cliente até o orçamento ou o atendimento.",
+    desktop: "/projetos/zeus-pet-spa/desktop-1.webp",
+    mobile: "/projetos/zeus-pet-spa/mobile-1.webp",
+    project: { slug: "zeus-pet-spa", name: "Zeus Pet Spa" },
   },
   {
     icon: ShoppingBag,
     title: "Lojas virtuais",
     text: "Sua vitrine aberta todos os dias, com uma experiência de compra simples e organizada para o seu cliente.",
+    desktop: "/servicos/loja-virtual-desktop.webp",
+    mobile: "/servicos/loja-virtual-mobile.webp",
   },
 ];
+
+function ServiceCard({ service, index }: { service: Service; index: number }) {
+  const Icon = service.icon;
+  return (
+    <Reveal delay={index * 90} className="h-full">
+      <article className="group/card relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card/60 p-7 transition-colors duration-500 hover:border-primary-glow/50">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-60 mask-b-from-60% mask-b-to-100% opacity-35 transition-opacity duration-500 group-hover/card:opacity-60"
+        >
+          <div className="absolute top-7 left-7 w-[17rem] overflow-hidden rounded-lg border border-foreground/30 bg-background">
+            <div className="flex gap-1 border-b border-foreground/20 bg-muted px-2 py-1.5">
+              <span className="size-1 rounded-full bg-foreground/50" />
+              <span className="size-1 rounded-full bg-foreground/50" />
+              <span className="size-1 rounded-full bg-foreground/50" />
+            </div>
+            <img
+              src={service.desktop}
+              alt=""
+              width={1440}
+              height={900}
+              loading="lazy"
+              className="aspect-[16/10] w-full object-cover object-top"
+            />
+          </div>
+          <div className="absolute top-20 right-5 w-[4.75rem] overflow-hidden rounded-xl border-2 border-foreground/40 bg-background">
+            <img
+              src={service.mobile}
+              alt=""
+              width={585}
+              height={1266}
+              loading="lazy"
+              className="aspect-[9/18] w-full object-cover object-top"
+            />
+          </div>
+        </div>
+        <span className="relative mt-40 inline-flex size-12 items-center justify-center rounded-xl border border-border bg-card text-foreground">
+          <Icon className="size-5" strokeWidth={1.6} />
+        </span>
+        <h3 className="relative mt-6 font-display text-lg font-semibold tracking-tight">
+          {service.title}
+        </h3>
+        <p className="relative mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
+          {service.text}
+        </p>
+        {service.project ? (
+          <Link
+            to="/projetos/$slug"
+            params={{ slug: service.project.slug }}
+            aria-label={`Ver exemplo: ${service.project.name}`}
+            className="relative mt-5 inline-flex items-center gap-1.5 self-start rounded-sm py-1 text-sm font-medium text-foreground/80 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+          >
+            Ver exemplo
+            <ArrowUpRight className="size-4" />
+          </Link>
+        ) : (
+          <p className="relative mt-5 py-1 text-sm text-muted-foreground">Exemplo ilustrativo</p>
+        )}
+      </article>
+    </Reveal>
+  );
+}
 
 export function Services() {
   return (
@@ -133,8 +214,8 @@ export function Services() {
         description="Do primeiro site à loja online, desenvolvemos a solução que melhor atende ao seu objetivo."
       />
       <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {services.map((item, index) => (
-          <FeatureCard key={item.title} item={item} index={index} />
+        {services.map((service, index) => (
+          <ServiceCard key={service.title} service={service} index={index} />
         ))}
       </div>
     </Section>
